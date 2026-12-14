@@ -1,0 +1,869 @@
+/* SMOOTH SCROLL - makes page scrolling smooth */
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESET - box-sizing fix for all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* BODY - default style for whole page */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+}
+
+/* CONTAINER - centers the content with 1200px max width */
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= HEADER / NAVBAR ================= */
+.site-header {
+    position: fixed; /* fixed on top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 18px 0;
+    background: #102a43; /* dark blue */
+    transition: 0.3s;
+}
+
+/* Style when user scrolls down */
+.site-header.scrolled {
+    background: #0b1f35;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25);
+    padding: 12px 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #f8c124; /* turns yellow on hover */
+}
+
+.menu-btn {
+    display: none; /* hidden on desktop */
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ================= HERO SECTION - main big banner ================= */
+.hero {
+    min-height: 720px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #102a43;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 18, 33, 0.25);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-text {
+    width: 600px;
+    color: white;
+    padding-top: 80px;
+}
+
+.eyebrow,
+.small-title {
+    color: #2563eb;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    line-height: 1.1;
+    margin: 0 0 22px;
+}
+
+.hero h1 span {
+    color: #f8c124; /* yellow word inside h1 */
+}
+
+.hero-description {
+    max-width: 530px;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: #e5e7eb;
+}
+
+/* ================= BUTTONS - common style for all buttons ================= */
+.yellow-btn,
+.outline-btn,
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 6px;
+    margin: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.yellow-btn {
+    background: #f8c124;
+    color: #102a43;
+}
+.yellow-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.outline-btn {
+    color: white;
+    border: 1px solid white;
+}
+.outline-btn:hover {
+    background: white;
+    color: #102a43;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white !important;
+    border: none;
+}
+.primary-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: white;
+    border: 1px solid #172554;
+    color: #172554 !important;
+}
+.secondary-btn:hover {
+    background: #172554;
+    color: white !important;
+}
+
+/* ================= BOOKING SECTION - search box area ================= */
+.booking-section {
+    background: #f4f6f8;
+    padding-bottom: 30px;
+}
+
+.booking-section .booking-box {
+    position: relative;
+    top: -65px; /* pulls the box up over the hero */
+}
+
+.booking-box {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+}
+
+.booking-title h2,
+.booking-box h1 {
+    color: #172554;
+    margin: 10px 0 22px;
+}
+
+.booking-form {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-group label,
+.auth-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #172554;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group select,
+.form-group input,
+.auth-form input,
+.auth-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    color: #374151;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.auth-form input:focus,
+.auth-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.search-btn,
+.auth-form button {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-form button {
+    width: 100%;
+}
+
+.search-btn:hover,
+.auth-form button:hover {
+    background: #2563eb;
+}
+
+/* ================= STATS SECTION - 4 numbers section ================= */
+.stats-section {
+    padding: 20px 0 70px;
+    background: #f4f6f8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.stat {
+    border-right: 1px solid #cbd5e1;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat h3 {
+    font-size: 32px;
+    color: #2563eb;
+    margin: 0 0 8px;
+}
+
+.stat p {
+    color: #4b5563;
+}
+
+/* ================= GENERAL SECTIONS ================= */
+.section-space {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: auto auto 45px;
+}
+
+.section-heading h2,
+.benefits-text h2,
+.cta-section h2 {
+    color: #172554;
+    font-size: 36px;
+    margin: 0 0 15px;
+}
+
+.section-heading p:last-child,
+.vehicles-intro {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ================= VEHICLE CARDS - grid for showing cars ================= */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.vehicle-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-8px); /* lifts up on hover */
+}
+
+.vehicle-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.vehicle-image {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background: linear-gradient(135deg, #172554, #2563eb);
+}
+
+.vehicle-card-text,
+.vehicle-content {
+    padding: 22px;
+}
+
+.vehicle-card-text span,
+.vehicle-category {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.vehicle-card-text h3,
+.vehicle-content h2,
+.vehicle-content h3 {
+    color: #172554;
+    margin: 10px 0;
+}
+
+.vehicle-card-text p,
+.vehicle-content p,
+.vehicle-content small {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.vehicle-card-text a {
+    color: #172554;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ================= BENEFITS SECTION ================= */
+.benefits-section {
+    background: #eef2f6;
+    padding: 85px 0;
+}
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.benefits-image img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.benefit {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.benefit-number {
+    min-width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f8c124;
+    color: #172554;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.benefit h3 {
+    color: #172554;
+    margin: 0 0 6px;
+}
+
+.benefit p,
+.benefit-intro {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* ================= CTA SECTION - Call To Action blue banner ================= */
+.cta-section {
+    text-align: center;
+    color: white;
+    background: #172554;
+    padding: 75px 0;
+}
+
+.cta-section h2 {
+    color: white;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #081726;
+    color: white;
+    padding: 55px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 35px;
+}
+
+.footer-logo {
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.footer-grid h3 {
+    margin: 0 0 15px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    color: #cbd5e1;
+    line-height: 1.7;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #26384b;
+    margin-top: 40px;
+    padding: 18px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* ================= AUTH PAGES - Login / Register page ================= */
+.auth-page,
+.message-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #081726, #1d4e6d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-box,
+.message-box {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.auth-logo {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.auth-box h1,
+.message-box h2 {
+    color: #172554;
+    margin: 0 0 10px;
+}
+
+.auth-text,
+.auth-bottom,
+.message-box p {
+    color: #64748b;
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-bottom a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard-page,
+.booking-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 40px;
+    background: #f5f7fb;
+}
+
+.dashboard-box {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+}
+
+.dashboard-box h1 {
+    margin: 10px 0;
+    color: #172554;
+}
+
+.dashboard-box p {
+    color: #64748b;
+    margin-bottom: 28px;
+}
+
+.booking-page {
+    align-items: flex-start;
+    padding-top: 140px;
+}
+
+.booking-price {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.booking-error {
+    padding: 12px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* ================= VEHICLES / MY BOOKINGS PAGE ================= */
+.vehicles-page,
+.my-bookings-page {
+    min-height: 100vh;
+    padding: 140px 0 70px;
+    background: #f5f7fb;
+}
+
+.vehicles-page h1,
+.my-bookings-page h1 {
+    color: #172554;
+    margin: 10px 0;
+}
+
+.bookings-table-box {
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.bookings-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.bookings-table th {
+    background: #172554;
+    color: white;
+    text-align: left;
+    padding: 16px;
+}
+
+.bookings-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #334155;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.no-bookings {
+    background: white;
+    padding: 45px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.no-bookings h2 {
+    color: #172554;
+}
+
+.admin-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.admin-update-btn {
+    margin-top: 8px;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+/* ================= ANIMATION - scroll animation ================= */
+.animate {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE - Tablet size (max 900px) ================= */
+@media (max-width: 900px) {
+    .vehicle-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+    }
+
+    .benefits-container {
+        grid-template-columns: 1fr; /* stack vertically */
+    }
+}
+
+/* ================= RESPONSIVE - Mobile size (max 850px) ================= */
+@media (max-width: 850px) {
+    .menu-btn {
+        display: block; /* show hamburger menu */
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: #102a43;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .nav-menu.show-menu {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .booking-form {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .stats,
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        border-right: none;
+    }
+}
+
+/* ================= RESPONSIVE - Small Mobile (max 600px) ================= */
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .vehicle-grid,
+    .stats,
+    .footer-grid {
+        grid-template-columns: 1fr; /* all stacked in one column */
+    }
+
+    .dashboard-box,
+    .booking-box {
+        padding: 28px 22px;
+    }
+}
+
+/* TEXTAREA - message box in contact form */
+.auth-form textarea {
+    width: 100% !important;
+    min-height: 140px !important;
+    padding: 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    resize: vertical !important;
+    box-sizing: border-box !important;
+    margin-bottom: 16px !important;
+}
+
+/* LOGIN ERROR MESSAGE */
+.error-message-box {
+    text-align: center;
+    border-top: 5px solid #dc2626;
+}
+
+.error-message-box .small-title {
+    color: #dc2626;
+}
+
+.message-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 22px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.message-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+.access-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #081726, #1d4e6d);
+}
+
+.access-box {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    border-top: 5px solid #dc2626;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.access-title {
+    color: #dc2626 !important;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.access-box h1 {
+    margin: 14px 0;
+    color: #172554;
+}
+
+.access-text {
+    color: #64748b !important;
+    line-height: 1.6;
+}
+
+.access-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.access-btn:hover {
+    background: #2563eb;
+}
